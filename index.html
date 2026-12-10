@@ -1,0 +1,103 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>LOTTO LAB · 개인용 번호 제조기</title><meta name="theme-color" content="#172640"><meta name="application-name" content="LOTTO LAB"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;background:#101724;color:#e8effb}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 70% -20%,#293a66,transparent 45%),#101724;min-height:100vh}main{max-width:680px;margin:auto;padding:20px 16px 80px}h1{font-size:26px;margin:0 0 4px;letter-spacing:-.7px}.sub{color:#9baac1;margin:0 0 20px;font-size:13px}.panel{background:#182338;border:1px solid #32425e;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 7px 24px #0002}.h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.h strong{font-size:16px}.hint{color:#9cabc5;font-size:12px;line-height:1.6}.badge{background:#243e56;color:#99e3cb;border-radius:99px;padding:5px 9px;font-size:11px}label{font-size:13px;color:#d5e2f5;display:block;margin:12px 0 5px}.inputrow{display:flex;gap:10px;align-items:center}input[type=number],select,input[type=file]{width:100%;min-width:0;border:1px solid #435575;border-radius:11px;padding:10px 11px;background:#0e192b;color:#f2f7ff;font-size:14px}input[type=checkbox]{accent-color:#51cfb4;width:17px;height:17px}input[type=range]{width:100%;accent-color:#4fd1b6}button{border:none;border-radius:12px;padding:13px 14px;font-weight:750;color:#122033;background:#70e6c7;cursor:pointer;font-size:14px}button:disabled{opacity:.55}.secondary{background:#283d5e;color:#eaf1ff}.small{font-size:12px;padding:10px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:9px}.checks label{margin:0;display:flex;align-items:center;gap:7px;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.inline{display:flex;justify-content:space-between;align-items:center;gap:12px}.games{display:grid;gap:10px}.game{border:1px solid #425372;background:#0f1b2e;border-radius:13px;padding:12px}.gamehead{display:flex;justify-content:space-between;color:#a6b7d0;font-size:12px;margin-bottom:7px}.filtertag{display:inline-flex;align-items:center;border:1px solid #456978;background:#183b43;color:#85efd2;border-radius:7px;padding:5px 8px;font-size:11px;margin-bottom:10px}.filtertag.pure{color:#b5c9e5;background:#253449;border-color:#3e536c}.balls{display:flex;gap:5px;justify-content:space-between}.ball{width:42px;height:42px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:white;flex:0 1 42px;box-shadow:inset 0 -4px 5px #0002}.c1{background:#d7a333}.c2{background:#398cd4}.c3{background:#e76465}.c4{background:#838d9c}.c5{background:#48a978}.status{font-size:12px;color:#aec4df;line-height:1.7;margin:8px 0 0}.warning{color:#ffbf84}.notice{font-size:12px;color:#98abc6;line-height:1.7;margin-top:17px}details summary{cursor:pointer;font-weight:700}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:#c0d3ee}a{color:#83dfc7}@media(max-width:400px){.ball{width:36px;height:36px;font-size:12px}.panel{padding:14px}.checks{grid-template-columns:1fr} .grid{gap:7px}}.statgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}.stcell{background:#101e31;border:1px solid #364761;border-radius:9px;padding:7px 3px;text-align:center;font-size:11px}.stcell b{display:block;font-size:15px;margin-bottom:3px}.stcell em{color:#a3b6d4;font-style:normal}.note{background:#112b32;padding:9px;border-radius:10px;margin:10px 0;font-size:12px;color:#a9e8d3}@media(max-width:350px){.statgrid{grid-template-columns:repeat(4,1fr)}} </style></head><body><main><h1>🎱 LOTTO LAB</h1><p class="sub">6/45 개인용 번호 제조기 · v0.4 · 홈 화면 앱 · 랜덤 필터 릴레이 · 자동 업데이트 · 오프라인 저장</p>
+<section class="panel"><div class="h"><strong>① 생성 설정</strong><span class="badge">1등 확률은 동일</span></div><div class="grid"><div><label for="count">생성 게임 수</label><select id="count"><option>1</option><option selected>5</option><option>10</option><option>20</option></select></div><div><label for="mode">생성 방식</label><select id="mode"><option value="balanced">랜덤 필터 1개씩 적용</option><option value="pure">완전 무작위</option></select></div></div><label for="overlap">게임 사이 최대 겹침 숫자: <b id="overlapLabel">3</b>개</label><input id="overlap" type="range" min="0" max="6" value="3"/><p class="hint">서로 다른 게임의 번호가 겹치는 정도를 제한해. 게임 수가 많을 땐 자동으로 조건을 완화할 수 있어.</p></section>
+<section class="panel" id="filterPanel"><div class="h"><strong>② 번호 필터</strong><span class="hint">게임당 1개 무작위 적용</span></div><p class="hint">체크한 필터 중 한 가지를 게임마다 뽑아 적용해. 가능한 필터는 한 번씩 섞어서 사용하고, 8게임을 넘으면 다시 섞어 반복해. 체크하지 않은 필터는 선택되지 않아.</p><div class="checks"><label><input type="checkbox" id="odd" checked> 홀수 2~4개</label><label><input type="checkbox" id="sum" checked> 합계 95~175</label><label><input type="checkbox" id="consec" checked> 연속번호 쌍 2개 이하</label><label><input type="checkbox" id="zones" checked> 3개 구간 중 2개 이상 사용</label><label><input type="checkbox" id="tails" checked> 같은 끝자리 최대 2개</label><label><input type="checkbox" id="birth" checked> 32~45에서 최소 1개</label><label><input type="checkbox" id="prior" checked> 직전 회차와 최대 2개 중복</label><label><input type="checkbox" id="freq"> 최근 빈도 균형 (데이터 필요)</label></div></section>
+<section class="panel"><div class="h"><strong>③ 역대 당첨 데이터</strong><span class="badge" id="csvBadge">확인 중</span></div>
+<p class="hint">인터넷이 연결되면 공개 데이터에서 자동 갱신을 시도해. 성공하면 브라우저에 저장되어 다음부터 오프라인에서도 이용할 수 있어. 출처는 동행복권이 아닌 <a href="https://github.com/visionary153/lotto-api" target="_blank" rel="noopener">비공식 공개 데이터</a>이므로 반드시 공식 결과와 대조해 줘.</p>
+<div class="inputrow"><button id="update" style="flex:1">↻ 최신 데이터 업데이트</button><button class="secondary" id="stats" type="button">통계 보기</button></div>
+<p class="status" id="dataStatus" aria-live="polite">저장된 데이터를 확인하고 있어.</p>
+<details id="statBox"><summary>최근 50회 번호별 출현 빈도</summary><div id="statView" class="statgrid"></div><p class="hint">출현 빈도는 과거 기록일 뿐, 미래 번호의 우열을 의미하지 않아.</p></details>
+<details style="margin-top:12px"><summary>자동 갱신이 안 될 때: CSV 불러오기</summary><p class="hint">브라우저의 보안 설정이나 외부 서비스 장애로 자동 갱신이 실패해도 CSV로 이용할 수 있어. CSV도 불러온 후 저장돼.</p><input type="file" id="csv" accept=".csv,text/csv,.txt"/><pre>회차,번호1,번호2,번호3,번호4,번호5,번호6,보너스
+1253,6,12,16,20,32,41,18</pre></details>
+</section>
+<section class="panel"><div class="inline"><button id="generate" style="flex:1">🎲 번호 생성하기</button><button id="copy" class="secondary" disabled>복사</button></div><p class="status" id="msg" aria-live="polite">조건에 맞는 조합을 생성해 볼까?</p><div class="games" id="games"></div></section>
+<p class="notice">※ 게임별로 선택된 필터 이외의 조건은 제한하지 않아. 로또 6/45의 서로 다른 모든 6개 조합은 1등 당첨 확률이 1/8,145,060으로 같아. 필터는 당첨 확률을 높이지 않아. 같은 회차에 여러 장을 구매한다면 번호가 다른 게임으로 구성하는 것이 중복 구매를 막는 데 유용해. 인기 번호 회피 역시 공동 당첨 가능성을 낮추려는 가설일 뿐, 실제 인기 데이터로 입증된 추천은 아니야.</p></main><script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const KEY='lotto_lab_v02_draws',SETTINGS='lotto_lab_v02_settings',URL='https://visionary153.github.io/lotto-api/results/all.json';let history=[],generated=[],gameFilters=[];
+const checked=id=>$(id).checked;
+function rand(n){if(!crypto?.getRandomValues)throw Error('이 브라우저에서는 안전한 난수를 지원하지 않아.');const a=new Uint32Array(1),bound=4294967296-(4294967296%n);let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=bound);return x%n}
+function pick(){let a=Array.from({length:45},(_,i)=>i+1);for(let i=44;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,6).sort((x,y)=>x-y)}
+function validateRows(rows){if(!Array.isArray(rows)||!rows.length||rows.length>10000)throw Error('당첨 데이터 배열 형식이 잘못됐어.');const clean=[],seen=new Set();for(const row of rows){const round=Number(row.round??row.drwNo),raw=row.nums??row.numbers??[row.n1,row.n2,row.n3,row.n4,row.n5,row.n6],nums=Array.isArray(raw)?raw.map(Number):[];if(!Number.isInteger(round)||round<1||round>10000||nums.length!==6||nums.some(n=>!Number.isInteger(n)||n<1||n>45)||new Set(nums).size!==6)continue;if(seen.has(round))throw Error('중복된 회차 데이터가 있어.');seen.add(round);clean.push({round,nums:nums.sort((a,b)=>a-b)})}clean.sort((a,b)=>a.round-b.round);if(!clean.length)throw Error('유효한 당첨번호를 찾지 못했어.');if(clean.length>=100&&clean[0].round!==1)throw Error('전체 회차 데이터가 누락된 것 같아.');for(let i=1;i<clean.length;i++){if(clean[i].round!==clean[i-1].round+1)throw Error('누락된 회차가 있어 ('+clean[i-1].round+'→'+clean[i].round+').')}return clean}
+function isBetter(a,b){return !b.length||a.at(-1).round>b.at(-1).round||(a.at(-1).round===b.at(-1).round&&a.length>b.length)}
+function refresh(label){const last=history.at(-1);$('csvBadge').textContent=last?last.round+'회까지':'데이터 없음';$('dataStatus').textContent=last?`${label} · ${history.length.toLocaleString()}개 회차 · 최신 ${last.round}회: ${last.nums.join(', ')} · 저장 상태: ${storageOK?'기기 저장됨':'저장 불가'}`:'데이터 없음: 자동 업데이트 또는 CSV를 이용해 줘.';drawStats()}
+let storageOK=true;function store(){try{localStorage.setItem(KEY,JSON.stringify(history));storageOK=true}catch(e){storageOK=false}}
+function receive(data,label){const next=validateRows(data);if(isBetter(next,history)){history=next;store();refresh(label);return true}refresh(label+' · 기존 데이터 유지');return false}
+async function update(){const btn=$('update');btn.disabled=true;btn.textContent='업데이트 확인 중…';$('dataStatus').textContent='외부 공개 데이터에 연결 중이야…';try{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);let resp;try{resp=await fetch(URL+'?t='+Date.now(),{cache:'no-store',signal:ctrl.signal})}finally{clearTimeout(timer)}if(!resp.ok)throw Error('HTTP '+resp.status);const data=await resp.json();receive(data,'온라인 데이터 갱신 완료')}catch(e){refresh('온라인 갱신 실패: '+(e.name==='AbortError'?'연결 시간 초과':e.message));$('dataStatus').textContent+=' · 기존 저장 데이터로 계속 사용할 수 있어. (외부 서비스 차단·오프라인일 수 있음)'}finally{btn.disabled=false;btn.textContent='↻ 최신 데이터 업데이트'}}
+function parseCSV(text){const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/).filter(Boolean);if(!lines.length)throw Error('CSV가 비어 있어.');const delim=(lines[0].match(/\t/g)||[]).length>(lines[0].match(/,/g)||[]).length?'\t':',';const parts=line=>line.split(delim).map(x=>x.trim().replace(/^"|"$/g,''));const first=parts(lines[0]),norm=s=>s.toLowerCase().replace(/\s/g,''),header=first.map(norm);const hasHeader=header.some(x=>/[a-z가-힣]/.test(x));const ri=header.findIndex(x=>/^(회차|drwno|round|draw)$/.test(x));const ni=Array.from({length:6},(_,i)=>header.findIndex(x=>[ `번호${i+1}`,`당첨번호${i+1}`,`n${i+1}`,`num${i+1}`,`drwtno${i+1}`].includes(x)));const result=[];for(let k=hasHeader?1:0;k<lines.length;k++){const row=parts(lines[k]);let round,nums;if(ni.every(i=>i>=0)){round=ri>=0?Number(row[ri]):k+1;nums=ni.map(i=>Number(row[i]))}else{const n=row.map(Number);if(n.length>=8&&Number.isNaN(n[1])&&n[0]>45){round=n[0];nums=n.slice(2,8)}else if(n.length>=7&&n[0]>45){round=n[0];nums=n.slice(1,7)}else if(n.length>=6){round=k+1;nums=n.slice(0,6)}else continue}result.push({round,nums})}return validateRows(result)}
+const FILTERS=[
+{id:'odd',name:'홀수 2~4개'},
+{id:'sum',name:'합계 95~175'},
+{id:'consec',name:'연속번호 쌍 2개 이하'},
+{id:'zones',name:'3개 구간 중 2개 이상'},
+{id:'tails',name:'같은 끝자리 최대 2개'},
+{id:'birth',name:'32~45에서 최소 1개'},
+{id:'prior',name:'직전 회차 중복 최대 2개'},
+{id:'freq',name:'최근 50회 빈도 균형'}
+];
+function availableFilters(){return FILTERS.filter(f=>checked(f.id)&&(!['prior','freq'].includes(f.id)||history.length>= (f.id==='freq'?20:1)))}
+function validFor(a,id){
+ const odd=a.filter(n=>n%2).length,sum=a.reduce((s,n)=>s+n,0);
+ switch(id){
+ case 'odd':return odd>=2&&odd<=4;
+ case 'sum':return sum>=95&&sum<=175;
+ case 'consec':return a.slice(1).filter((n,i)=>n===a[i]+1).length<=2;
+ case 'zones':return new Set(a.map(n=>Math.floor((n-1)/15))).size>=2;
+ case 'tails':return Math.max(...Array.from({length:10},(_,d)=>a.filter(n=>n%10===d).length))<=2;
+ case 'birth':return a.some(n=>n>=32);
+ case 'prior':return !!history.length&&a.filter(n=>history.at(-1).nums.includes(n)).length<=2;
+ case 'freq':{
+  if(history.length<20)return false;
+  const last=history.slice(-50),freq=Array(46).fill(0);
+  last.forEach(row=>row.nums.forEach(n=>freq[n]++));
+  const avg=a.reduce((s,n)=>s+freq[n],0)/6,expected=last.length*6/45;
+  return Math.abs(avg-expected)<=Math.max(2,expected*.45);
+ }
+ default:return true;
+ }
+}
+function shuffledFilters(pool){const a=[...pool];for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function bucket(n){return n<=10?'c1':n<=20?'c2':n<=30?'c3':n<=40?'c4':'c5'}
+function render(){
+ const el=$('games');el.replaceChildren();
+ generated.forEach((a,i)=>{
+  const card=document.createElement('div'),head=document.createElement('div'),tag=document.createElement('div'),balls=document.createElement('div');
+  card.className='game';head.className='gamehead';
+  head.textContent=`GAME ${String(i+1).padStart(2,'0')} · 합계 ${a.reduce((x,y)=>x+y,0)} / 홀수 ${a.filter(n=>n%2).length}`;
+  tag.className='filtertag'+(gameFilters[i]?'':' pure');
+  tag.textContent=gameFilters[i]?'🎯 적용 필터: '+gameFilters[i].name:'🎲 완전 무작위 (필터 없음)';
+  balls.className='balls';
+  for(const n of a){const b=document.createElement('span');b.className='ball '+bucket(n);b.textContent=n;balls.append(b)}
+  card.append(head,tag,balls);el.append(card)
+ });$('copy').disabled=!generated.length
+}
+function generate(){
+ const want=Number($('count').value),balanced=$('mode').value==='balanced',limit=Number($('overlap').value);
+ const pool=balanced?availableFilters():[];
+ if(balanced&&!pool.length){generated=[];gameFilters=[];render();$('msg').textContent='적용 가능한 필터가 없어. 필터를 체크하거나 데이터를 업데이트해 줘.';$('msg').className='status warning';return}
+ let queue=[],tries=0;const used=new Set(),result=[],applied=[];
+ for(let i=0;i<want;i++){
+  let filter=null;
+  if(balanced){if(!queue.length)queue=shuffledFilters(pool);filter=queue.pop()}
+  let found=null;
+  for(let t=0;t<16000;t++){
+   tries++;const a=pick(),key=a.join(',');
+   if(used.has(key)||filter&&!validFor(a,filter.id)||result.some(prev=>a.filter(n=>prev.includes(n)).length>limit))continue;
+   found=a;used.add(key);break;
+  }
+  if(!found)break;
+  result.push(found);applied.push(filter);
+ }
+ generated=result;gameFilters=applied;render();
+ $('msg').textContent=`${result.length}게임 생성 · ${tries.toLocaleString()}회 시도 · ${balanced?'게임마다 필터 1개 적용':'완전 무작위'}`+(result.length<want?' · 겹침 제한이 엄격해서 일부만 생성했어.':' · 서로 다른 조합이야.');
+ $('msg').className='status'+(result.length<want?' warning':'')
+}
+function drawStats(){const el=$('statView');el.replaceChildren();if(!history.length){el.textContent='데이터가 없어.';return}const freq=Array(46).fill(0);history.slice(-50).forEach(row=>row.nums.forEach(n=>freq[n]++));for(let n=1;n<=45;n++){const e=document.createElement('div');e.className='stcell';e.innerHTML='<b>'+n+'</b><em>'+freq[n]+'회</em>';el.append(e)}}
+$('generate').onclick=generate;$('update').onclick=update;$('stats').onclick=()=>{$('statBox').open=!$('statBox').open;$('statBox').scrollIntoView({behavior:'smooth',block:'nearest'})};$('csv').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;try{receive(parseCSV(await f.text()),'CSV 데이터 저장 완료')}catch(err){$('dataStatus').textContent='CSV 읽기 실패: '+err.message}};
+$('copy').onclick=async()=>{const str=generated.map((a,i)=>`${i+1}게임: ${a.join(', ')} [${gameFilters[i]?.name||'완전 무작위'}]`).join('\n');try{await navigator.clipboard.writeText(str);$('msg').textContent='번호를 복사했어.'}catch(e){const ta=document.createElement('textarea');ta.value=str;document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();$('msg').textContent=ok?'번호를 복사했어.':'길게 눌러 번호를 복사해 줘.'}};
+function saveSettings(){try{const ids=['odd','sum','consec','zones','tails','birth','prior','freq'];localStorage.setItem(SETTINGS,JSON.stringify({count:$('count').value,mode:$('mode').value,overlap:$('overlap').value,checks:Object.fromEntries(ids.map(id=>[id,$(id).checked]))}))}catch(e){}}
+function loadSettings(){try{const a=JSON.parse(localStorage.getItem(SETTINGS)||'null');if(!a)return;for(const id of ['count','mode','overlap'])if(a[id]!=null)$(id).value=a[id];for(const [id,v]of Object.entries(a.checks||{}))if($(id))$(id).checked=!!v}catch(e){}}
+function modeUI(){$('filterPanel').style.opacity=$('mode').value==='pure'?'.5':'1'}
+for(const input of document.querySelectorAll('input,select'))if(input.id!=='csv')input.addEventListener('change',saveSettings);$('overlap').addEventListener('input',e=>{$('overlapLabel').textContent=e.target.value;saveSettings()});$('mode').addEventListener('change',modeUI);
+loadSettings();$('overlapLabel').textContent=$('overlap').value;modeUI();try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(saved.length){history=validateRows(saved);refresh('저장된 데이터 불러옴')}else refresh('데이터 없음')}catch(e){history=[];refresh('저장 데이터 확인 실패')}
+generate();if(navigator.onLine)update();})();
+</script><script>if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('오프라인 캐시 등록 실패:',err))})}</script></body></html>

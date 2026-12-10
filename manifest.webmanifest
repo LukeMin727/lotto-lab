@@ -1,0 +1,15 @@
+{
+  "name": "LOTTO LAB - 개인용 번호 제조기",
+  "short_name": "LOTTO LAB",
+  "description": "로또 6/45 개인용 번호 생성기 · 게임별 무작위 필터 · 역대 결과 조회",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101724",
+  "theme_color": "#172640",
+  "icons": [
+    {"src":"./icon-192.png", "sizes":"192x192", "type":"image/png", "purpose":"any maskable"},
+    {"src":"./icon-512.png", "sizes":"512x512", "type":"image/png", "purpose":"any maskable"}
+  ]
+}
